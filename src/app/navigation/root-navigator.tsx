@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
@@ -10,6 +10,9 @@ import { MainTabParamList, RootStackParamList } from './types';
 import { SettingsScreen } from '../../pages/settings/ui/settings-screen';
 import { useThemePalette } from '../../shared/lib/theme/use-theme-palette';
 import { useTexts } from '../../shared/lib/i18n/use-texts';
+import { isOnboardingDone } from '../../shared/lib/storage/secure-storage';
+import { OnboardingScreen } from '../../pages/onboarding/ui/onboarding-screen';
+import { View } from 'react-native';
 
 const Stack = createStackNavigator<RootStackParamList>();
 const Tabs = createBottomTabNavigator<MainTabParamList>();
@@ -57,15 +60,35 @@ function MainTabs() {
 
 export function RootNavigator() {
   const palette = useThemePalette();
-  const texts = useTexts();
+  const [onboardingDone, setOnboardingDone] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    async function load() {
+      const done = await isOnboardingDone();
+      if (mounted) {
+        setOnboardingDone(done);
+      }
+    }
+    void load();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  if (onboardingDone === null) {
+    return <View style={{ flex: 1, backgroundColor: palette.background }} />;
+  }
 
   return (
     <Stack.Navigator
+      initialRouteName={onboardingDone ? 'MainTabs' : 'Onboarding'}
       screenOptions={{
         headerShown: false,
         cardStyle: { backgroundColor: palette.background },
       }}
     >
+      <Stack.Screen name="Onboarding" component={OnboardingScreen} />
       <Stack.Screen name="MainTabs" component={MainTabs} options={{ headerShown: false }} />
       <Stack.Screen name="AddAccount" component={AddAccountScreen} />
       <Stack.Screen name="Paywall" component={PaywallScreen} />

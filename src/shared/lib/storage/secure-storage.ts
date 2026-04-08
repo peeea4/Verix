@@ -1,5 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
-import { STORAGE_ACCOUNTS_KEY, STORAGE_TIME_OFFSET_KEY } from '../../config/constants';
+import { STORAGE_ACCOUNTS_KEY, STORAGE_ONBOARDING_DONE_KEY, STORAGE_TIME_OFFSET_KEY } from '../../config/constants';
 import { Account } from '../../../entities/account/model/account.types';
 
 export async function saveAccounts(accounts: Account[]) {
@@ -29,4 +29,17 @@ export async function loadTimeOffset(): Promise<number> {
   }
   const parsed = Number(raw);
   return Number.isFinite(parsed) ? parsed : 0;
+}
+
+export async function setOnboardingDone() {
+  await SecureStore.setItemAsync(STORAGE_ONBOARDING_DONE_KEY, '1');
+}
+
+export async function isOnboardingDone(): Promise<boolean> {
+  const raw = await SecureStore.getItemAsync(STORAGE_ONBOARDING_DONE_KEY);
+  return raw === '1';
+}
+
+export async function resetOnboardingDone() {
+  await SecureStore.deleteItemAsync(STORAGE_ONBOARDING_DONE_KEY);
 }

@@ -16,7 +16,7 @@ import { useLocaleStore } from '../features/i18n/model/use-locale-store';
 export function AppRoot() {
   useSubscriptionLifecycle();
   useTimeSync();
-  const { unlocked } = useBiometricGate();
+  const { unlocked, reason } = useBiometricGate();
   const palette = useThemePalette();
   const syncSystemTheme = useThemeStore((state) => state.syncSystemTheme);
   const syncSystemLocale = useLocaleStore((state) => state.syncSystemLocale);
@@ -30,10 +30,18 @@ export function AppRoot() {
     return () => subscription.remove();
   }, [syncSystemTheme, syncSystemLocale]);
 
+
+
   if (!unlocked) {
+    console.log(reason)
     return (
       <View style={[styles.locked, { backgroundColor: palette.background }]}>
         <Text style={[styles.lockedText, { color: palette.text }]}>{texts.lock.required}</Text>
+        {reason ? (
+          <Text style={[styles.reasonText, { color: palette.mutedText }]}>
+            {texts.lock.reasonPrefix}: {reason}
+          </Text>
+        ) : null}
       </View>
     );
   }
@@ -51,4 +59,5 @@ export function AppRoot() {
 const styles = StyleSheet.create({
   locked: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#020617' },
   lockedText: { color: '#f8fafc', fontWeight: '700', fontSize: 18 },
+  reasonText: { marginTop: 8, paddingHorizontal: 24, textAlign: 'center' },
 });

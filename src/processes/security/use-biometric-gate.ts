@@ -4,28 +4,68 @@ import * as LocalAuthentication from 'expo-local-authentication';
 export function useBiometricGate() {
   const [unlocked, setUnlocked] = useState(false);
   const [supported, setSupported] = useState(true);
+  const [reason, setReason] = useState<string | null>(null);
+
+  function mapAuthError(error?: string, warning?: string) {
+    if (warning) {
+      return warning;
+    }
+    switch (error) {
+      case 'not_enrolled':
+        return 'Биометрия не настроена на устройстве';
+      case 'not_available':
+        return 'Биометрия недоступна на этом устройстве';
+      case 'lockout':
+        return 'Биометрия временно заблокирована после неудачных попыток';
+      case 'user_cancel':
+        return 'Аутентификация отменена пользователем';
+      case 'system_cancel':
+        return 'Аутентификация отменена системой';
+      case 'passcode_not_set':
+        return 'На устройстве не установлен код-пароль';
+      case 'authentication_failed':
+        return 'Биометрическая проверка не пройдена';
+      default:
+        return error ?? 'Не удалось выполнить биометрическую проверку';
+    }
+  }
 
   useEffect(() => {
     let isMounted = true;
     async function unlock() {
       const hasHardware = await LocalAuthentication.hasHardwareAsync();
       const hasEnrolled = await LocalAuthentication.isEnrolledAsync();
+      const supportedTypes = await LocalAuthentication.supportedAuthenticationTypesAsync();
+      const hasBiometricType =
+        supportedTypes.includes(LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION) ||
+        supportedTypes.includes(LocalAuthentication.AuthenticationType.FINGERPRINT) ||
+        supportedTypes.includes(LocalAuthentication.AuthenticationType.IRIS);
+
       if (!hasHardware || !hasEnrolled) {
         if (isMounted) {
           setSupported(false);
+          setReason('Биометрия недоступна или не настроена');
           setUnlocked(true);
         }
         return;
       }
       try {
-        // Use default native prompt options to avoid platform-specific bridge mismatches.
-        const result = await LocalAuthentication.authenticateAsync();
+        const result = await LocalAuthentication.authenticateAsync({
+          promptMessage: 'Разблокировка приложения',
+          cancelLabel: 'Отмена',
+          disableDeviceFallback: hasBiometricType,
+          biometricsSecurityLevel: 'strong',
+        });
         if (isMounted) {
           setUnlocked(result.success);
+          if (!result.success) {
+            setReason(mapAuthError(result.error, result.warning));
+          }
         }
       } catch {
         if (isMounted) {
           setUnlocked(true);
+          setReason('Ошибка вызова биометрической проверки');
         }
       }
     }
@@ -35,5 +75,5 @@ export function useBiometricGate() {
     };
   }, []);
 
-  return { unlocked, supported };
+  return { unlocked, supported, reason };
 }

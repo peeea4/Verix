@@ -46,6 +46,8 @@ export const textsEn: AppTexts = {
   settings: {
     title: 'Theme',
     languageTitle: 'Language',
+    onboardingTitle: 'Onboarding',
+    replayOnboarding: 'Replay onboarding',
     light: 'Light',
     dark: 'Dark',
     system: 'Auto (system)',
@@ -54,6 +56,18 @@ export const textsEn: AppTexts = {
   },
   lock: {
     required: 'Unlock required',
+    reasonPrefix: 'Reason',
+  },
+  onboarding: {
+    title1: 'Welcome',
+    desc1: 'Store your TOTP codes securely and offline.',
+    title2: 'Fast setup',
+    desc2: 'Add accounts manually or import them with QR.',
+    title3: 'Flexible settings',
+    desc3: 'Choose your preferred theme and language.',
+    next: 'Next',
+    start: 'Get started',
+    skip: 'Skip',
   },
   errors: {
     accountNotFound: 'Account not found',

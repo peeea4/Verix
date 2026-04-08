@@ -46,6 +46,8 @@ export type AppTexts = {
   settings: {
     title: string;
     languageTitle: string;
+    onboardingTitle: string;
+    replayOnboarding: string;
     light: string;
     dark: string;
     system: string;
@@ -54,6 +56,18 @@ export type AppTexts = {
   };
   lock: {
     required: string;
+    reasonPrefix: string;
+  };
+  onboarding: {
+    title1: string;
+    desc1: string;
+    title2: string;
+    desc2: string;
+    title3: string;
+    desc3: string;
+    next: string;
+    start: string;
+    skip: string;
   };
   errors: {
     accountNotFound: string;

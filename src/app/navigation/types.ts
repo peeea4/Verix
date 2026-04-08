@@ -1,4 +1,5 @@
 export type RootStackParamList = {
+  Onboarding: undefined;
   MainTabs: undefined;
   AddAccount: undefined;
   Paywall: undefined;

@@ -1,12 +1,22 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { CompositeScreenProps } from '@react-navigation/native';
+import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
+import { StackScreenProps } from '@react-navigation/stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ThemeMode, useThemeStore } from '../../../features/theme/model/use-theme-store';
 import { useThemePalette } from '../../../shared/lib/theme/use-theme-palette';
 import { useTexts } from '../../../shared/lib/i18n/use-texts';
 import { LocaleMode, useLocaleStore } from '../../../features/i18n/model/use-locale-store';
+import { resetOnboardingDone } from '../../../shared/lib/storage/secure-storage';
+import { MainTabParamList, RootStackParamList } from '../../../app/navigation/types';
 
-export function SettingsScreen() {
+type Props = CompositeScreenProps<
+  BottomTabScreenProps<MainTabParamList, 'Settings'>,
+  StackScreenProps<RootStackParamList>
+>;
+
+export function SettingsScreen({ navigation }: Props) {
   const texts = useTexts();
   const mode = useThemeStore((state) => state.mode);
   const setMode = useThemeStore((state) => state.setMode);
@@ -70,6 +80,22 @@ export function SettingsScreen() {
           </Pressable>
         );
       })}
+      <Text style={[styles.title, { color: palette.text, marginTop: 12 }]}>{texts.settings.onboardingTitle}</Text>
+      <Pressable
+        onPress={() => {
+          void resetOnboardingDone().then(() => {
+            const parent = navigation.getParent();
+            if (parent) {
+              parent.navigate('Onboarding' as never);
+              return;
+            }
+            navigation.navigate('Onboarding');
+          });
+        }}
+        style={[styles.option, { backgroundColor: palette.card, borderColor: palette.border }]}
+      >
+        <Text style={[styles.optionText, { color: palette.text }]}>{texts.settings.replayOnboarding}</Text>
+      </Pressable>
     </View>
   );
 }

@@ -46,6 +46,8 @@ export const textsRu: AppTexts = {
   settings: {
     title: 'Тема приложения',
     languageTitle: 'Язык',
+    onboardingTitle: 'Онбординг',
+    replayOnboarding: 'Пройти онбординг заново',
     light: 'Светлая',
     dark: 'Темная',
     system: 'Авто (система)',
@@ -54,6 +56,18 @@ export const textsRu: AppTexts = {
   },
   lock: {
     required: 'Требуется разблокировка',
+    reasonPrefix: 'Причина',
+  },
+  onboarding: {
+    title1: 'Добро пожаловать',
+    desc1: 'Храните TOTP-коды безопасно и офлайн.',
+    title2: 'Быстрое добавление',
+    desc2: 'Добавляйте аккаунты вручную или через QR-сканер.',
+    title3: 'Гибкая настройка',
+    desc3: 'Выбирайте тему и язык под себя.',
+    next: 'Далее',
+    start: 'Начать',
+    skip: 'Пропустить',
   },
   errors: {
     accountNotFound: 'Аккаунт не найден',
