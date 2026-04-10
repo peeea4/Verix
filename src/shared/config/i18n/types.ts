@@ -1,6 +1,9 @@
 export type AppLocale = 'ru' | 'en';
 
 export type AppTexts = {
+  premium: {
+    badge: string;
+  };
   tabs: {
     codes: string;
     scanner: string;
@@ -13,6 +16,7 @@ export type AppTexts = {
     emptyTitle: string;
     emptyDescription: string;
     remove: string;
+    copied: string;
   };
   scanner: {
     requestPermission: string;
@@ -46,6 +50,8 @@ export type AppTexts = {
   settings: {
     title: string;
     languageTitle: string;
+    faceIdTitle: string;
+    faceIdDescription: string;
     onboardingTitle: string;
     replayOnboarding: string;
     light: string;

@@ -12,6 +12,8 @@ import { useThemePalette } from '../shared/lib/theme/use-theme-palette';
 import { useThemeStore } from '../features/theme/model/use-theme-store';
 import { useTexts } from '../shared/lib/i18n/use-texts';
 import { useLocaleStore } from '../features/i18n/model/use-locale-store';
+import { PremiumTag } from '../shared/ui/premium-tag';
+import Toast from 'react-native-toast-message';
 
 export function AppRoot() {
   useSubscriptionLifecycle();
@@ -30,13 +32,13 @@ export function AppRoot() {
     return () => subscription.remove();
   }, [syncSystemTheme, syncSystemLocale]);
 
-
-
   if (!unlocked) {
-    console.log(reason)
     return (
       <View style={[styles.locked, { backgroundColor: palette.background }]}>
-        <Text style={[styles.lockedText, { color: palette.text }]}>{texts.lock.required}</Text>
+        <View style={styles.lockHeader}>
+          <Text style={[styles.lockedText, { color: palette.text }]}>{texts.lock.required}</Text>
+          <PremiumTag compact />
+        </View>
         {reason ? (
           <Text style={[styles.reasonText, { color: palette.mutedText }]}>
             {texts.lock.reasonPrefix}: {reason}
@@ -52,12 +54,14 @@ export function AppRoot() {
         <StatusBar style={palette.isDark ? 'light' : 'dark'} />
         <RootNavigator />
       </NavigationContainer>
+      <Toast />
     </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
   locked: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#020617' },
+  lockHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'center', paddingHorizontal: 16 },
   lockedText: { color: '#f8fafc', fontWeight: '700', fontSize: 18 },
   reasonText: { marginTop: 8, paddingHorizontal: 24, textAlign: 'center' },
 });

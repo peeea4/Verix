@@ -30,7 +30,7 @@ export function CodeCard({ title, subtitle, code, progress, onPressCode, onRemov
         </Pressable>
       </View>
 
-      <Pressable onPress={onPressCode}>
+      <Pressable onPress={onPressCode} accessibilityRole="button">
         <Text style={[styles.code, { color: palette.text }]}>{code}</Text>
       </Pressable>
 

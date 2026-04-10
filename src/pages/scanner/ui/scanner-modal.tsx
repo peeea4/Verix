@@ -1,20 +1,26 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import type { CompositeNavigationProp } from '@react-navigation/native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import type { StackNavigationProp } from '@react-navigation/stack';
 import { parseOtpAuthUri } from '../../../features/scan-qr/lib/parse-otpauth';
 import { useAccountsStore } from '../../../entities/account/model/account.store';
 import { useTexts } from '../../../shared/lib/i18n/use-texts';
+import { useSubscriptionStore } from '../../../features/subscription/model/use-subscription-store';
+import { DEV_BYPASS_PREMIUM } from '../../../shared/config/constants';
+import { MainTabParamList, RootStackParamList } from '../../../app/navigation/types';
 
-type Props = {
-  navigation: {
-    canGoBack: () => boolean;
-    goBack: () => void;
-    navigate: (route: string) => void;
-  };
-};
+type Nav = CompositeNavigationProp<
+  BottomTabNavigationProp<MainTabParamList, 'ScannerTab'>,
+  StackNavigationProp<RootStackParamList>
+>;
 
-export function ScannerModal({ navigation }: Props) {
+export function ScannerModal() {
+  const navigation = useNavigation<Nav>();
+  const isPremium = useSubscriptionStore((state) => state.isPremium);
   const [permission, requestPermission] = useCameraPermissions();
   const [locked, setLocked] = useState(false);
   const [scanError, setScanError] = useState<string | null>(null);
@@ -24,7 +30,21 @@ export function ScannerModal({ navigation }: Props) {
   const insets = useSafeAreaInsets();
   const texts = useTexts();
 
+  useFocusEffect(
+    useCallback(() => {
+      if (isPremium || DEV_BYPASS_PREMIUM) {
+        return;
+      }
+      navigation.navigate('Codes');
+      const id = setTimeout(() => {
+        navigation.getParent()?.navigate('Paywall');
+      }, 0);
+      return () => clearTimeout(id);
+    }, [isPremium, navigation]),
+  );
+
   const canScan = useMemo(() => !!permission?.granted && !locked, [permission?.granted, locked]);
+  const canUseScanner = isPremium || DEV_BYPASS_PREMIUM;
 
   function closeScanner() {
     if (navigation.canGoBack()) {
@@ -32,6 +52,14 @@ export function ScannerModal({ navigation }: Props) {
       return;
     }
     navigation.navigate('Codes');
+  }
+
+  if (!canUseScanner) {
+    return (
+      <View style={[styles.center, { paddingTop: Math.max(insets.top, 12), paddingBottom: Math.max(insets.bottom, 12) }]}>
+        <Text style={styles.text}>{texts.paywall.title}</Text>
+      </View>
+    );
   }
 
   if (!permission) {

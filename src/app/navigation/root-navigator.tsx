@@ -12,7 +12,8 @@ import { useThemePalette } from '../../shared/lib/theme/use-theme-palette';
 import { useTexts } from '../../shared/lib/i18n/use-texts';
 import { isOnboardingDone } from '../../shared/lib/storage/secure-storage';
 import { OnboardingScreen } from '../../pages/onboarding/ui/onboarding-screen';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
+import { PremiumTag } from '../../shared/ui/premium-tag';
 
 const Stack = createStackNavigator<RootStackParamList>();
 const Tabs = createBottomTabNavigator<MainTabParamList>();
@@ -42,7 +43,12 @@ function MainTabs() {
         name="ScannerTab"
         component={ScannerModal}
         options={{
-          tabBarLabel: texts.tabs.scanner,
+          tabBarLabel: ({ color }) => (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              <Text style={{ color, fontSize: 10, fontWeight: '600' }}>{texts.tabs.scanner}</Text>
+              <PremiumTag compact />
+            </View>
+          ),
           tabBarIcon: ({ color, size }) => <Ionicons name="scan-outline" size={size ?? 20} color={color} />,
         }}
       />

@@ -1,6 +1,9 @@
 import { AppTexts } from './types';
 
 export const textsEn: AppTexts = {
+  premium: {
+    badge: 'Premium',
+  },
   tabs: {
     codes: 'Codes',
     scanner: 'Scanner',
@@ -13,6 +16,7 @@ export const textsEn: AppTexts = {
     emptyTitle: 'No accounts yet',
     emptyDescription: 'Tap "Add account" to create your first TOTP profile.',
     remove: 'Remove',
+    copied: 'Copied to clipboard',
   },
   scanner: {
     requestPermission: 'Requesting camera permission...',
@@ -39,13 +43,15 @@ export const textsEn: AppTexts = {
   },
   paywall: {
     title: 'Premium access',
-    benefits: '- QR scanner import\n- Faster onboarding\n- Future sync features',
+    benefits: '- QR scanner import\n- Face ID / Touch ID app lock\n- Faster onboarding\n- Future sync features',
     purchase: 'Purchase Premium',
     restore: 'Restore purchases',
   },
   settings: {
     title: 'Theme',
     languageTitle: 'Language',
+    faceIdTitle: 'Face ID / Touch ID',
+    faceIdDescription: 'Extra protection when opening the app. Included in Premium.',
     onboardingTitle: 'Onboarding',
     replayOnboarding: 'Replay onboarding',
     light: 'Light',
@@ -62,7 +68,7 @@ export const textsEn: AppTexts = {
     title1: 'Welcome',
     desc1: 'Store your TOTP codes securely and offline.',
     title2: 'Fast setup',
-    desc2: 'Add accounts manually or import them with QR.',
+    desc2: 'Add accounts manually or import via QR (Premium).',
     title3: 'Flexible settings',
     desc3: 'Choose your preferred theme and language.',
     next: 'Next',

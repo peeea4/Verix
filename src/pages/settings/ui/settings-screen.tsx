@@ -10,6 +10,9 @@ import { useTexts } from '../../../shared/lib/i18n/use-texts';
 import { LocaleMode, useLocaleStore } from '../../../features/i18n/model/use-locale-store';
 import { resetOnboardingDone } from '../../../shared/lib/storage/secure-storage';
 import { MainTabParamList, RootStackParamList } from '../../../app/navigation/types';
+import { PremiumTag } from '../../../shared/ui/premium-tag';
+import { useSubscriptionStore } from '../../../features/subscription/model/use-subscription-store';
+import { DEV_BYPASS_PREMIUM } from '../../../shared/config/constants';
 
 type Props = CompositeScreenProps<
   BottomTabScreenProps<MainTabParamList, 'Settings'>,
@@ -18,6 +21,7 @@ type Props = CompositeScreenProps<
 
 export function SettingsScreen({ navigation }: Props) {
   const texts = useTexts();
+  const isPremium = useSubscriptionStore((state) => state.isPremium);
   const mode = useThemeStore((state) => state.mode);
   const setMode = useThemeStore((state) => state.setMode);
   const localeMode = useLocaleStore((state) => state.mode);
@@ -61,6 +65,21 @@ export function SettingsScreen({ navigation }: Props) {
           </Pressable>
         );
       })}
+      <Text style={[styles.title, { color: palette.text, marginTop: 12 }]}>{texts.settings.faceIdTitle}</Text>
+      <View style={[styles.premiumRow, { borderColor: palette.border, backgroundColor: palette.card }]}>
+        <View style={styles.premiumRowTop}>
+          <PremiumTag />
+        </View>
+        <Text style={[styles.premiumDesc, { color: palette.mutedText }]}>{texts.settings.faceIdDescription}</Text>
+        {!isPremium && !DEV_BYPASS_PREMIUM ? (
+          <Pressable
+            onPress={() => navigation.getParent()?.navigate('Paywall')}
+            style={[styles.secondaryBtn, { borderColor: palette.primary }]}
+          >
+            <Text style={[styles.secondaryBtnText, { color: palette.primary }]}>{texts.paywall.purchase}</Text>
+          </Pressable>
+        ) : null}
+      </View>
       <Text style={[styles.title, { color: palette.text, marginTop: 12 }]}>{texts.settings.languageTitle}</Text>
       {localeOptions.map((option) => {
         const selected = option.value === localeMode;
@@ -105,4 +124,9 @@ const styles = StyleSheet.create({
   title: { fontSize: 20, fontWeight: '700', marginBottom: 8 },
   option: { borderWidth: 1, borderRadius: 10, padding: 12 },
   optionText: { fontWeight: '600' },
+  premiumRow: { borderWidth: 1, borderRadius: 12, padding: 12, gap: 8 },
+  premiumRowTop: { flexDirection: 'row', alignItems: 'center' },
+  premiumDesc: { fontSize: 14, lineHeight: 20 },
+  secondaryBtn: { marginTop: 4, borderWidth: 1, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
+  secondaryBtnText: { fontWeight: '700' },
 });

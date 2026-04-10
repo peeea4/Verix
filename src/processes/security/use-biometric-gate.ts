@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import * as LocalAuthentication from 'expo-local-authentication';
+import { useSubscriptionStore } from '../../features/subscription/model/use-subscription-store';
+import { DEV_BYPASS_PREMIUM } from '../../shared/config/constants';
 
 export function useBiometricGate() {
+  const isPremium = useSubscriptionStore((state) => state.isPremium);
   const [unlocked, setUnlocked] = useState(false);
   const [supported, setSupported] = useState(true);
   const [reason, setReason] = useState<string | null>(null);
@@ -32,6 +35,19 @@ export function useBiometricGate() {
 
   useEffect(() => {
     let isMounted = true;
+
+    const shouldUseBiometric = isPremium || DEV_BYPASS_PREMIUM;
+
+    if (!shouldUseBiometric) {
+      setUnlocked(true);
+      setReason(null);
+      return () => {
+        isMounted = false;
+      };
+    }
+
+    setUnlocked(false);
+
     async function unlock() {
       const hasHardware = await LocalAuthentication.hasHardwareAsync();
       const hasEnrolled = await LocalAuthentication.isEnrolledAsync();
@@ -73,7 +89,7 @@ export function useBiometricGate() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [isPremium]);
 
   return { unlocked, supported, reason };
 }

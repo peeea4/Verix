@@ -1,6 +1,9 @@
 import { AppTexts } from './types';
 
 export const textsRu: AppTexts = {
+  premium: {
+    badge: 'Premium',
+  },
   tabs: {
     codes: 'Коды',
     scanner: 'Сканер',
@@ -13,6 +16,7 @@ export const textsRu: AppTexts = {
     emptyTitle: 'Нет аккаунтов',
     emptyDescription: 'Нажмите "Добавить аккаунт", чтобы создать первый TOTP-профиль.',
     remove: 'Удалить',
+    copied: 'Скопировано в буфер',
   },
   scanner: {
     requestPermission: 'Запрашиваем доступ к камере...',
@@ -39,13 +43,16 @@ export const textsRu: AppTexts = {
   },
   paywall: {
     title: 'Premium доступ',
-    benefits: '- Импорт через QR\n- Быстрое добавление аккаунтов\n- Будущие sync-возможности',
+    benefits:
+      '- Импорт через QR\n- Разблокировка Face ID / Touch ID\n- Быстрое добавление аккаунтов\n- Будущие sync-возможности',
     purchase: 'Купить Premium',
     restore: 'Восстановить покупки',
   },
   settings: {
     title: 'Тема приложения',
     languageTitle: 'Язык',
+    faceIdTitle: 'Face ID / Touch ID',
+    faceIdDescription: 'Дополнительная защита при запуске приложения. Доступно в Premium.',
     onboardingTitle: 'Онбординг',
     replayOnboarding: 'Пройти онбординг заново',
     light: 'Светлая',
@@ -62,7 +69,7 @@ export const textsRu: AppTexts = {
     title1: 'Добро пожаловать',
     desc1: 'Храните TOTP-коды безопасно и офлайн.',
     title2: 'Быстрое добавление',
-    desc2: 'Добавляйте аккаунты вручную или через QR-сканер.',
+    desc2: 'Добавляйте аккаунты вручную или через QR-сканер (Premium).',
     title3: 'Гибкая настройка',
     desc3: 'Выбирайте тему и язык под себя.',
     next: 'Далее',
